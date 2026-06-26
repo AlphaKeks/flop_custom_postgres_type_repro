@@ -1,0 +1,16 @@
+services:
+  database:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: etc/docker/database.Dockerfile
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+    ports:
+      - ${DATABASE_PORT:-5432}:5432
+    volumes:
+      - database_data:/var/lib/postgresql
+volumes:
+  database_data:
